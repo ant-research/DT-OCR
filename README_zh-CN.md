@@ -18,7 +18,21 @@
 
 **[快速开始](#快速开始)** · [模型下载](docs/download.md) · [效果展示](docs/gallery.md) · [使用指南](docs/usage.md)
 
-## 🏆 评测成绩
+## 🏆 评测亮点
+
+- 🥇 **OmniDocBench v1.6**（1,651 页）综合得分 **97.83**，在本文对比中排名 **第 1**（公式 CDM **98.90**、表格 TEDS **97.11**、结构 TEDS **98.75**、Text Edit **0.0251**）。
+- 🥈 **Real5-OmniDocBench** 综合得分 **94.07**，在对比的 18 个模型中排名 **第 2**（正文 **96.18**、公式 CDM **91.20**、表格 TEDS **94.81**、结构 TEDS **97.14**）。
+- ⚡ 单张 A800 卡 160 并发下取得 **95.95** 双基准均分与 **4.09 pages/s** 吞吐，在精度与速度两项指标上均居对比模型首位；搭配 **HPS**（PaddleX High Stability Serving）吞吐进一步达到 **6.77 pages/s**（双基准均分 **95.94**）。
+- 🧩 轻量级 **0.8B** 识别模型（基于 Qwen3.5 微调）搭配 **PP-DocLayoutV4**，支持多页 PDF、中英混排多栏文档解析，输出 HTML 表格与 LaTeX 公式。
+
+以上文档解析成绩均采用两阶段解析流程。详细对比图与分项数据见下方[评测成绩](#评测成绩)，完整评测步骤见 [OmniDocBench 复现指南](benchmarks/omnidocbench/README_zh-CN.md)。
+
+## 📰 最新动态
+
+- **2026-12-28**：模型权重发布至 [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0)，开源代码发布至 [GitHub](https://github.com/ant-research/DT-OCR)。
+- **2026-12-21**：[DT-OCR-1.0 发布](CHANGELOG.md)，提供命令行工具、Python SDK、HTTP API 及 OmniDocBench v1.6 官方复现流程。
+
+## 评测成绩
 
 ### OmniDocBench v1.6
 
@@ -49,10 +63,6 @@ PaddleOCR-VL-1.8 和 DT-OCR-1.0 的成绩由我们实测，其余 16 个模型�
 DT-OCR-1.0 在 OmniDocBench v1.6 与 Real5-OmniDocBench 上的双基准均分为 **95.95**，160 并发下的推理吞吐量达到 **4.09 pages/s**，在精度与速度两项指标上均居对比模型首位；搭配 **HPS**（PaddleX 的 High Stability Serving 框架）部署时，吞吐量进一步达到 **6.77 pages/s**（双基准均分 **95.94**）。吞吐量在单张 A800 卡上采用同步推理（非异步方式）测试得到。
 
 [![各模型双基准均分与 160 并发吞吐量对比](docs/assets/throughput-comparison.png)](docs/assets/throughput-comparison.png)
-
-## 📰 更新日志
-
-- **2026-12-21** · [DT-OCR-1.0 发布](CHANGELOG.md)，提供命令行工具、Python SDK 和 HTTP API。
 
 ## 能力与示例
 

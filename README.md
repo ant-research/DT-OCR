@@ -18,7 +18,21 @@
 
 **[Quick start](#quick-start)** · [Download models](docs/download.md) · [Gallery](docs/gallery.md) · [Usage](docs/usage.md)
 
-## 🏆 Benchmark results
+## 🏆 Benchmark highlights
+
+- 🥇 **97.83** overall on **OmniDocBench v1.6** (1,651 pages), ranked **#1** in the comparison on this page (Formula CDM **98.90**, Table TEDS **97.11**, Table TEDS-S **98.75**, Text Edit **0.0251**).
+- 🥈 **94.07** overall on **Real5-OmniDocBench**, ranked **#2** among the 18 compared models (Text **96.18**, Formula CDM **91.20**, Table TEDS **94.81**, Table TEDS-S **97.14**).
+- ⚡ **95.95** two-benchmark mean score at **4.09 pages/s** (concurrency 160) on a single A800 GPU, leading all compared models in both accuracy and throughput — reaching **6.77 pages/s** (**95.94** mean score) with **HPS** (PaddleX High Stability Serving).
+- 🧩 Lightweight **0.8B** recognition model (fine-tuned from Qwen3.5) paired with **PP-DocLayoutV4** for multi-page PDFs, mixed Chinese/English layouts, HTML tables, and LaTeX formulas.
+
+All document parsing results above use our two-stage pipeline. See [Benchmark results](#benchmark-results) for comparison charts and tables, and the [OmniDocBench reproduction guide](benchmarks/omnidocbench/README.md) for the evaluation procedure.
+
+## 📰 News
+
+- **2026-12-28**: Model weights released on [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0) and open-source code published on [GitHub](https://github.com/ant-research/DT-OCR).
+- **2026-12-21**: [DT-OCR-1.0 released](CHANGELOG.md) with a CLI, Python SDK, HTTP API, and official OmniDocBench v1.6 reproduction pipeline.
+
+## Benchmark results
 
 ### OmniDocBench v1.6
 
@@ -49,10 +63,6 @@ We evaluated PaddleOCR-VL-1.8 and DT-OCR-1.0 ourselves. Scores for the other 16 
 DT-OCR-1.0 achieves a **95.95** two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at a throughput of **4.09 pages/s** (concurrency 160), leading all compared models in both accuracy and speed. With **HPS** (PaddleX's High Stability Serving framework), DT-OCR-1.0 further reaches **6.77 pages/s** at a **95.94** mean score. Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).
 
 [![Two-benchmark mean score versus throughput at concurrency 160 across models](docs/assets/throughput-comparison.png)](docs/assets/throughput-comparison.png)
-
-## 📰 News
-
-- **2026-12-21** · [DT-OCR-1.0 released](CHANGELOG.md) with a CLI, Python SDK and HTTP API.
 
 ## Capabilities and examples
 
