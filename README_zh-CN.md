@@ -8,6 +8,7 @@
 <p>
   <a href="MODEL_CARD.md"><img src="https://img.shields.io/badge/Model-0.8B-087F75" alt="模型卡 · 0.8B"></a>
   <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0"><img src="https://img.shields.io/badge/Hugging_Face-DT--OCR--1.0-FFD21E" alt="Hugging Face · inclusionAI/DT-OCR-1.0"></a>
+  <img src="https://img.shields.io/badge/Technical_Report-Coming_Soon-B31B1B" alt="技术报告 · Coming Soon">
   <a href="docs/deployment.md"><img src="https://img.shields.io/badge/vLLM-0.17.0-3169A6" alt="部署指南 · vLLM 0.17.0"></a>
   <a href="benchmarks/omnidocbench/README_zh-CN.md"><img src="https://img.shields.io/badge/OmniDocBench-97.83-6854B7" alt="OmniDocBench · 97.83"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2E7D32" alt="许可证 · Apache 2.0"></a>
@@ -29,6 +30,7 @@
 
 ## 📰 最新动态
 
+- **即将发布**：技术报告（Technical Report）即将发布，敬请期待。
 - **2026-12-28**：模型权重发布至 [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0)，开源代码发布至 [GitHub](https://github.com/ant-research/DT-OCR)。
 - **2026-12-21**：[DT-OCR-1.0 发布](CHANGELOG.md)，提供命令行工具、Python SDK、HTTP API 及 OmniDocBench v1.6 官方复现流程。
 

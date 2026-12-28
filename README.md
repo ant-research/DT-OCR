@@ -8,6 +8,7 @@
 <p>
   <a href="MODEL_CARD.md"><img src="https://img.shields.io/badge/Model-0.8B-087F75" alt="Model card · 0.8B"></a>
   <a href="https://huggingface.co/inclusionAI/DT-OCR-1.0"><img src="https://img.shields.io/badge/Hugging_Face-DT--OCR--1.0-FFD21E" alt="Hugging Face · inclusionAI/DT-OCR-1.0"></a>
+  <img src="https://img.shields.io/badge/Technical_Report-Coming_Soon-B31B1B" alt="Technical Report · Coming Soon">
   <a href="docs/deployment.md"><img src="https://img.shields.io/badge/vLLM-0.17.0-3169A6" alt="Deployment · vLLM 0.17.0"></a>
   <a href="benchmarks/omnidocbench/README.md"><img src="https://img.shields.io/badge/OmniDocBench-97.83-6854B7" alt="OmniDocBench · 97.83"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2E7D32" alt="License · Apache 2.0"></a>
@@ -29,6 +30,7 @@ All document parsing results above use our two-stage pipeline. See [Benchmark re
 
 ## 📰 News
 
+- **Upcoming**: Technical report coming soon.
 - **2026-12-28**: Model weights released on [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0) and open-source code published on [GitHub](https://github.com/ant-research/DT-OCR).
 - **2026-12-21**: [DT-OCR-1.0 released](CHANGELOG.md) with a CLI, Python SDK, HTTP API, and official OmniDocBench v1.6 reproduction pipeline.
 
