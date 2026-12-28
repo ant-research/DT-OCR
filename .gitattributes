@@ -1,0 +1,3 @@
+# Keep hashes for source snapshots, manifests, and configs stable across checkouts.
+* -text
+*.gz binary

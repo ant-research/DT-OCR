@@ -1,0 +1,26 @@
+# Local predictions, model assets and transient outputs
+/runs/
+/run/
+/run-*/
+/preflight/
+/recomputed/
+/input-test/
+/assets/
+/weights/
+/images/
+/result/
+/predictions/
+*.safetensors
+*.pdiparams
+*.log
+.env
+.venv/
+__pycache__/
+*.py[cod]
+/output/
+/dist/
+/build/
+*.egg-info/
+.ruff_cache/
+.coverage
+.DS_Store

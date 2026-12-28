@@ -1,0 +1,18 @@
+# dtocr-1.0 core GPU runtime. Use the cu128 build of PyTorch.
+# See docs/deployment.md for the Transformers override and the separate CPU environment.
+torch==2.10.0
+torchvision==0.25.0
+torchaudio==2.10.0
+vllm==0.17.0
+transformers==5.2.0
+mistral_common==1.9.1
+tokenizers==0.22.2
+huggingface_hub==1.6.0
+safetensors==0.7.0
+sentencepiece==0.2.1
+openai==2.24.0
+httpx==0.28.1
+numpy==2.2.6
+pillow==10.4.0
+tqdm==4.67.1
+PyYAML==6.0.2

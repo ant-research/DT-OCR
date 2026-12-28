@@ -1,0 +1,6 @@
+{
+  "model": "dtocr-1.0",
+  "sha256": "caa371ff658ce09bd7c40487f89d96ddf8ede6cf62b3c45f612cfa27be8d46e0",
+  "gpus": 8,
+  "workers_per_gpu": 4
+}

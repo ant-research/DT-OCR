@@ -1,0 +1,7 @@
+**
+!README.md
+!pyproject.toml
+!src/
+!src/dtocr/
+!src/dtocr/**/*.py
+!src/dtocr/*.py
