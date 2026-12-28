@@ -1,6 +1,8 @@
 <div align="center">
-<p><img src="docs/assets/ant-group-title.svg" alt="Ant Group" width="60" height="60"></p>
-<h1 align="center">DT-OCR-1.0</h1>
+<h1 align="center">
+  <img src="docs/assets/ant-group-title.svg" alt="Ant Group" width="68" height="68"><br>
+  DT-OCR-1.0
+</h1>
 <p><b>A lightweight 0.8B OCR model for text, tables and formulas.</b></p>
 <p><b>English</b> · <a href="README_zh-CN.md">简体中文</a></p>
 <p>

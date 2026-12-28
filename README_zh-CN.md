@@ -1,6 +1,8 @@
 <div align="center">
-<p><img src="docs/assets/ant-group-title.svg" alt="蚂蚁集团" width="60" height="60"></p>
-<h1 align="center">DT-OCR-1.0</h1>
+<h1 align="center">
+  <img src="docs/assets/ant-group-title.svg" alt="蚂蚁集团" width="68" height="68"><br>
+  DT-OCR-1.0
+</h1>
 <p><b>0.8B 参数的轻量级文档解析模型，支持文本、表格与公式识别。</b></p>
 <p><a href="README.md">English</a> · <b>简体中文</b></p>
 <p>
