@@ -11,7 +11,7 @@
 </p>
 </div>
 
-DT-OCR-1.0 is a document parsing model fine-tuned from **Qwen3.5** to recognize text, transcribe mathematical formulas and reconstruct table structures. For PDFs and images, **PP-DocLayoutV4** analyzes the page layout to locate and classify each region. DT-OCR-1.0 then reads the contents of each region. The parser assembles the recognized content in reading order into a **Markdown** document, using LaTeX for formulas and HTML for tables.
+**DT-OCR-1.0** is developed by **Ant Digital Technologies**. It is a document parsing model fine-tuned from **Qwen3.5** to recognize text, transcribe mathematical formulas and reconstruct table structures. For PDFs and images, **PP-DocLayoutV4** analyzes the page layout to locate and classify each region. DT-OCR-1.0 then reads the contents of each region. The parser assembles the recognized content in reading order into a **Markdown** document, using LaTeX for formulas and HTML for tables.
 
 **[Quick start](#quick-start)** · [Download models](docs/download.md) · [Gallery](docs/gallery.md) · [Usage](docs/usage.md)
 
