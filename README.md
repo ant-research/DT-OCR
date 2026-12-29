@@ -1,6 +1,10 @@
 <div align="center">
 <h1 align="center">
-  <img src="docs/assets/ant-group-title.svg" alt="Ant Group" width="68" height="68"><br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ant-group-title-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/ant-group-title.svg">
+    <img src="docs/assets/ant-group-title.svg" alt="Ant Group" width="68" height="68">
+  </picture><br>
   DT-OCR-1.0
 </h1>
 <p><b>A lightweight 0.8B OCR model for text, tables and formulas.</b></p>
@@ -108,5 +112,12 @@ Open `output/document/document.md` to read the result. You can view the annotate
 | [`examples/`](examples/) | Single images, multi-page PDFs, batch processing and HTTP requests |
 | [`docs/`](docs/) | [CLI and Python SDK](docs/usage.md) · [Deployment and Docker](docs/deployment.md) · [HTTP API](docs/api.md) |
 | [`benchmarks/omnidocbench/`](benchmarks/omnidocbench/README.md) | Metrics, inference scripts and official scoring instructions |
+
+## Acknowledgements
+
+We sincerely thank the following teams and open-source projects for their contributions to the document parsing community:
+
+- **[PaddlePaddle / PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) & [PaddleX](https://github.com/PaddlePaddle/PaddleX) team** — for **PP-DocLayoutV4**, the **PaddleX / HPS** serving ecosystem, and **Real5-OmniDocBench**.
+- **[MinerU](https://github.com/opendatalab/MinerU) (OpenDataLab) team** — for **[OmniDocBench](https://github.com/opendatalab/OmniDocBench)**, its official evaluation suite, and their open-source work in document parsing.
 
 [Model card](MODEL_CARD.md) · [Development](docs/development.md) · [License](LICENSE) · [Legal notice](LEGAL.md)

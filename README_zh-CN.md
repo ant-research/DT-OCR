@@ -1,6 +1,10 @@
 <div align="center">
 <h1 align="center">
-  <img src="docs/assets/ant-group-title.svg" alt="蚂蚁集团" width="68" height="68"><br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ant-group-title-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/ant-group-title.svg">
+    <img src="docs/assets/ant-group-title.svg" alt="蚂蚁集团" width="68" height="68">
+  </picture><br>
   DT-OCR-1.0
 </h1>
 <p><b>0.8B 参数的轻量级文档解析模型，支持文本、表格与公式识别。</b></p>
@@ -108,5 +112,12 @@ dtocr parse document.pdf -o output --visualize --skip-existing
 | [`examples/`](examples/) | 单图、多页 PDF、批量处理和 HTTP 调用示例 |
 | [`docs/`](docs/) | [命令行与 Python SDK](docs/usage.md) · [部署与 Docker](docs/deployment.md) · [HTTP API](docs/api.md) |
 | [`benchmarks/omnidocbench/`](benchmarks/omnidocbench/README_zh-CN.md) | 评测指标、推理脚本与官方评分流程 |
+
+## 致谢
+
+衷心感谢以下团队和开源项目对文档解析社区的贡献：
+
+- **[PaddlePaddle / PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) 与 [PaddleX](https://github.com/PaddlePaddle/PaddleX) 团队**：感谢提供 **PP-DocLayoutV4** 版面分析模型、**PaddleX / HPS** 推理部署生态以及 **Real5-OmniDocBench** 评测基准。
+- **[MinerU](https://github.com/opendatalab/MinerU)（OpenDataLab）团队**：感谢构建 **[OmniDocBench](https://github.com/opendatalab/OmniDocBench)** 评测基准与官方评分体系，以及在开源文档解析领域的持续贡献。
 
 [模型卡](MODEL_CARD.md) · [开发指南](docs/development.md) · [许可证](LICENSE) · [法律说明](LEGAL.md)
