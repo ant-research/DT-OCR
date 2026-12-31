@@ -35,6 +35,8 @@ All document parsing results above use our two-stage pipeline. See [Benchmark re
 ## 📰 News
 
 - **Upcoming**: Technical report coming soon.
+- **2026-12-30**: DT-OCR-1.0 ranked **#1 overall** on the official [OmniDocBench v1.6 leaderboard](https://github.com/opendatalab/OmniDocBench). Thanks to the OmniDocBench team for re-evaluating DT-OCR-1.0 and updating the leaderboard.
+- **2026-12-29**: DT-OCR-1.0 scored **94.11** and ranked **#3 overall** on the official [Real5-OmniDocBench leaderboard](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench). Thanks to the PaddlePaddle team for re-evaluating DT-OCR-1.0 and updating the leaderboard.
 - **2026-12-28**: Model weights released on [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0) and open-source code published on [GitHub](https://github.com/ant-research/DT-OCR).
 - **2026-12-21**: [DT-OCR-1.0 released](CHANGELOG.md) with a CLI, Python SDK, HTTP API, and official OmniDocBench v1.6 reproduction pipeline.
 
@@ -54,7 +56,7 @@ DT-OCR-1.0 scores **97.83** overall in the [OmniDocBench v1.6](benchmarks/omnido
 
 ### Real5-OmniDocBench
 
-DT-OCR-1.0 scores **94.07** overall, ranking **second** among the 18 models in the comparison image.
+DT-OCR-1.0 scored **94.11** on the [official leaderboard](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench). The table and chart below use our own result of **94.07** for DT-OCR-1.0.
 
 | Model | Overall ↑ | Text ↑ | Formula CDM ↑ | Table TEDS ↑ | Table TEDS‑S ↑ |
 |:---|---:|---:|---:|---:|---:|

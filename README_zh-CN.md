@@ -35,6 +35,8 @@
 ## 📰 最新动态
 
 - **即将发布**：技术报告（Technical Report）即将发布，敬请期待。
+- **2026-12-30**：DT-OCR-1.0 在 [OmniDocBench v1.6 官方榜单](https://github.com/opendatalab/OmniDocBench)上综合排名**第一**。感谢 OmniDocBench 团队复测并更新榜单。
+- **2026-12-29**：DT-OCR-1.0 在 [Real5-OmniDocBench 官方榜单](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench)上以 **94.11** 分位列综合排名**第三**。感谢 PaddlePaddle 团队复测并更新榜单。
 - **2026-12-28**：模型权重发布至 [Hugging Face (`inclusionAI/DT-OCR-1.0`)](https://huggingface.co/inclusionAI/DT-OCR-1.0)，开源代码发布至 [GitHub](https://github.com/ant-research/DT-OCR)。
 - **2026-12-21**：[DT-OCR-1.0 发布](CHANGELOG.md)，提供命令行工具、Python SDK、HTTP API 及 OmniDocBench v1.6 官方复现流程。
 
@@ -54,7 +56,7 @@ DT-OCR-1.0 在 [OmniDocBench v1.6](benchmarks/omnidocbench/README_zh-CN.md)（1,
 
 ### Real5-OmniDocBench
 
-DT-OCR-1.0 的综合得分为 **94.07**，在对比图的 18 个模型中排名**第二**。
+DT-OCR-1.0 在[官方榜单](https://huggingface.co/datasets/PaddlePaddle/Real5-OmniDocBench)上的综合得分为 **94.11**。下方表格和对比图采用我们的自测成绩 **94.07**。
 
 | 模型 | 综合 ↑ | 正文 ↑ | 公式 CDM ↑ | 表格 TEDS ↑ | 结构 TEDS ↑ |
 |:---|---:|---:|---:|---:|---:|
