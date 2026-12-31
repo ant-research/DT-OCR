@@ -1,0 +1,30 @@
+README.md
+  s_14850135077816::t_6041d0cec613c2 59
+  s_14850135077816::t_01b47767c3468d 38-39
+README_zh-CN.md
+  s_14850135077816::t_01b47767c3468d 38-39
+  s_14850135077816::t_6041d0cec613c2 59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "a0cddf03f9462c1253804cfa4e4a65b951e7d124",
+  "prompts": {},
+  "sessions": {
+    "s_14850135077816": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2cb39-2838-7ae1-ba12-fdde590fce5e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Bingtaofu <bingtaofu93@gmail.com>"
+    }
+  },
+  "trace_turns": {
+    "t_01b47767c3468d": 8,
+    "t_473a4739984f7b": 2,
+    "t_6041d0cec613c2": 6,
+    "t_639f33ee5d1bb2": 9,
+    "t_6c0d001d4c8776": 4
+  }
+}
