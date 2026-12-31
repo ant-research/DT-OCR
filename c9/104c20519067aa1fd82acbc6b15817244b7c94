@@ -1,0 +1,72 @@
+hps/README.md
+  s_1074f95b42606d::t_cb0caf1b1b4de1 1-92
+pyproject.toml
+  s_1074f95b42606d::t_abba74e8b06485 13,22
+src/dtocr/__init__.py
+  s_1074f95b42606d::t_a2b227f85fc2ae 4,8-11
+Dockerfile
+  s_1074f95b42606d::t_3d1e96ca16dcf6 13
+README_zh-CN.md
+  s_1074f95b42606d::t_66c22e63933384 24,69,108-127,132
+.dockerignore
+  s_1074f95b42606d::t_7b38c546eadbeb 8-9
+src/dtocr/cli.py
+  s_1074f95b42606d::t_ca35690c93d959 23,38-40,50-52,91-95,111-130
+README.md
+  s_1074f95b42606d::t_6f24bcd9206f26 24,69,108-127,132
+.gitignore
+  s_1074f95b42606d::t_5429cbb517febf 3-4
+hps/serve.sh
+  s_1074f95b42606d::t_ed610ff496aeec 1-161
+docs/deployment.md
+  s_1074f95b42606d::t_da5f3ff597c2dd 116-130
+hps/gateway-requirements.txt
+  s_1074f95b42606d::t_0555c441895fc7 1-5
+hps/model_repo/layout-parsing/1/model.py
+  s_1074f95b42606d::t_a17568cf29fdf7 1-78
+hps/model_repo/layout-parsing/config.pbtxt
+  s_1074f95b42606d::t_8a803de59dd663 1-24
+src/dtocr_speed/__init__.py
+  s_1074f95b42606d::t_b9f9c291bfe515 1
+src/dtocr_speed/client.py
+  s_1074f95b42606d::t_fe2182233761c5 1-143
+src/dtocr_speed/engine.py
+  s_1074f95b42606d::t_0f3cc12f09a449 1-217
+src/dtocr_speed/gateway.py
+  s_1074f95b42606d::t_49f36d4787efbe 1-114
+src/dtocr_speed/layout.py
+  s_1074f95b42606d::t_04bd68ceb447a8 1-61
+src/dtocr_speed/regions.py
+  s_1074f95b42606d::t_4d4ada31544a47 1-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "c9104c20519067aa1fd82acbc6b15817244b7c94",
+  "prompts": {},
+  "sessions": {
+    "s_1074f95b42606d": {
+      "agent_id": {
+        "tool": "antigravity",
+        "id": "5a07423d-dd99-4352-b41d-e01d675fc4ee",
+        "model": "gemini-4-neon-high"
+      },
+      "human_author": "Xiongfeibai <baixiongfei.bxf@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2527566bb0b30e": 36,
+    "t_3d1e96ca16dcf6": 22,
+    "t_5429cbb517febf": 22,
+    "t_66c22e63933384": 22,
+    "t_6f24bcd9206f26": 22,
+    "t_7b38c546eadbeb": 22,
+    "t_a2b227f85fc2ae": 22,
+    "t_abba74e8b06485": 22,
+    "t_ca35690c93d959": 22,
+    "t_cb0caf1b1b4de1": 22,
+    "t_d3f9a3ec60c079": 36,
+    "t_da5f3ff597c2dd": 22,
+    "t_ed610ff496aeec": 22
+  }
+}
