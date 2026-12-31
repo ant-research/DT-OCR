@@ -1,10 +1,14 @@
 """DT-OCR public API. No model, GPU or server is loaded at import time."""
 
 __version__ = "1.0.0"
-__all__ = ["DTOCR", "DTOCRConfig", "Document", "Page", "Block"]
+__all__ = ["DTOCR", "HPSClient", "DTOCRConfig", "Document", "Page", "Block"]
 
 
 def __getattr__(name):
+    if name == "HPSClient":
+        from dtocr_speed.client import HPSClient
+
+        return HPSClient
     if name == "DTOCR":
         from .client import DTOCR
 

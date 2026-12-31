@@ -113,6 +113,21 @@ docker run --rm --network host \
 
 如需指定包镜像，构建时支持 `--build-arg PIP_INDEX_URL=...` 和 `--build-arg DEBIAN_MIRROR=...`。后者为含 `/debian` 及 `/debian-security` 的源站。若后端位于容器外且使用 Docker 桥接网络，127.0.0.1 只会指向容器自身，请配置能从容器访问的后端地址。容器默认命令监听 0.0.0.0，桥接时建议仅发布 `-p 127.0.0.1:8080:8080`。
 
+## 6. 高吞吐部署（HPS 模式）
+
+面向高并发整页批量解析（单张 80 GB GPU 可达峰值吞吐），请使用内置的 [HPS 部署方案](../hps/README.md)。HPS 通过 `vLLM 0.33.0` + 8 实例 Triton（PaddleX HPS 镜像）+ 4 进程 HTTP 网关实现流水线并发：
+
+~~~bash
+bash scripts/download_models.sh
+GPU=0 bash hps/serve.sh
+
+# 客户端调用（无需本地安装 Paddle/vLLM）
+dtocr doctor --backend hps
+dtocr parse /path/to/pdfs_or_images --backend hps --concurrency 160 --documents 8 -o output
+~~~
+
+首次部署需按 [hps/README.md](../hps/README.md) 建立 `hps/.vlm` 与 `hps/.gateway` 独立环境；如已有独立 vLLM 服务（保留 `--chat-template-content-format string`），可使用 `bash hps/serve.sh --existing-vllm` 对接。
+
 ### 常见问题
 
 | 现象 | 检查方法 |

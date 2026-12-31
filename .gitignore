@@ -1,5 +1,7 @@
 # Local predictions, model assets and transient outputs
 /runs/
+/hps/.gateway/
+/hps/.vlm/
 /run/
 /run-*/
 /preflight/

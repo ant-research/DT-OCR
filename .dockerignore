@@ -5,3 +5,5 @@
 !src/dtocr/
 !src/dtocr/**/*.py
 !src/dtocr/*.py
+!src/dtocr_speed/
+!src/dtocr_speed/*.py

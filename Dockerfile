@@ -10,6 +10,7 @@ RUN --mount=type=cache,target=/root/.cache \
     uv pip install --index-url "$PIP_INDEX_URL" --target /packages -r requirements.txt
 COPY README.md ./
 COPY src/dtocr ./src/dtocr
+COPY src/dtocr_speed ./src/dtocr_speed
 RUN --mount=type=cache,target=/root/.cache pip wheel --no-deps --wheel-dir /wheelhouse .
 
 FROM ${BASE}

@@ -21,7 +21,7 @@
 
 **DT-OCR-1.0** is developed by **Ant Digital Technologies**. It is a document parsing model fine-tuned from **Qwen3.5** to recognize text, transcribe mathematical formulas and reconstruct table structures. For PDFs and images, **PP-DocLayoutV4** analyzes the page layout to locate and classify each region. DT-OCR-1.0 then reads the contents of each region. The parser assembles the recognized content in reading order into a **Markdown** document, using LaTeX for formulas and HTML for tables.
 
-**[Quick start](#quick-start)** · [Download models](docs/download.md) · [Gallery](docs/gallery.md) · [Usage](docs/usage.md)
+**[Quick start](#quick-start)** · [High-throughput HPS](#3-high-throughput-serving-hps-mode) · [Download models](docs/download.md) · [Gallery](docs/gallery.md) · [Usage](docs/usage.md)
 
 ## 🏆 Benchmark highlights
 
@@ -68,7 +68,7 @@ We evaluated PaddleOCR-VL-1.8 and DT-OCR-1.0 ourselves. Scores for the other 16 
 
 ### Throughput and accuracy
 
-DT-OCR-1.0 achieves a **95.95** two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at a throughput of **4.09 pages/s** (concurrency 160), leading all compared models in both accuracy and speed. With **HPS** (PaddleX's High Stability Serving framework), DT-OCR-1.0 further reaches **6.77 pages/s** at a **95.94** mean score. Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).
+DT-OCR-1.0 achieves a **95.95** two-benchmark mean score (OmniDocBench v1.6 and Real5-OmniDocBench) at a throughput of **4.09 pages/s** (concurrency 160), leading all compared models in both accuracy and speed. With **HPS** (PaddleX's High Stability Serving framework), DT-OCR-1.0 further reaches **6.77 pages/s** at a **95.94** mean score (see [High-throughput serving (HPS mode)](#3-high-throughput-serving-hps-mode) to reproduce). Throughput is measured on a single A800 GPU using synchronous inference (rather than asynchronous inference).
 
 [![Two-benchmark mean score versus throughput at concurrency 160 across models](docs/assets/throughput-comparison.png)](docs/assets/throughput-comparison.png)
 
@@ -107,10 +107,31 @@ dtocr parse document.pdf -o output --visualize --skip-existing
 
 Open `output/document/document.md` to read the result. You can view the annotated pages in `output/document/visualization/`.
 
+### 3. High-throughput serving (HPS mode)
+
+To reproduce peak throughput (**6.77 pages/s** on a single A800), run the built-in **HPS** stack (Linux + Docker + NVIDIA Container Toolkit + one 80 GB GPU; runs `vLLM 0.33.0` + 8 Triton instances + 4 gateway workers):
+
+~~~bash
+# 1. Download inclusionAI/DT-OCR-1.0 from Hugging Face and PP-DocLayoutV4
+bash scripts/download_models.sh
+
+# 2. Start the HPS stack (see hps/README.md for isolated env setup)
+GPU=0 bash hps/serve.sh
+
+# 3. Run high-concurrency batch parsing (client needs no local Paddle/vLLM)
+dtocr doctor --backend hps
+dtocr parse /path/to/pdfs_or_images --backend hps --concurrency 160 --documents 8 -o output
+~~~
+
+**Tips for reproducing peak throughput:**
+- **Submit in high-concurrency batches**: pass a directory or multi-page PDF with `--concurrency 160` (or `HPSClient(concurrency=160).batch(paths)`) instead of looping one page at a time.
+- **Warm up before timing**: run a short warmup batch before measuring throughput so runtime kernels and memory caches are settled.
+
 ## Repository guide
 
 | Path | Contents |
 |:---|:---|
+| [`hps/`](hps/README.md) | High-throughput HPS deployment (`vLLM + Triton + Gateway`) and tuning guide |
 | [`examples/`](examples/) | Single images, multi-page PDFs, batch processing and HTTP requests |
 | [`docs/`](docs/) | [CLI and Python SDK](docs/usage.md) · [Deployment and Docker](docs/deployment.md) · [HTTP API](docs/api.md) |
 | [`benchmarks/omnidocbench/`](benchmarks/omnidocbench/README.md) | Metrics, inference scripts and official scoring instructions |

@@ -21,7 +21,7 @@
 
 **DT-OCR-1.0** 由**蚂蚁数字科技**研发，是基于 **Qwen3.5** 微调的文档解析模型，支持文本识别、数学公式转写和表格结构还原。解析 PDF 或图片时，**PP-DocLayoutV4** 先分析页面布局，确定各区块的位置和类别，再由 DT-OCR-1.0 逐块识别内容。解析结果按阅读顺序组织为 **Markdown** 文档，其中公式采用 LaTeX 格式，表格采用 HTML 格式。
 
-**[快速开始](#快速开始)** · [模型下载](docs/download.md) · [效果展示](docs/gallery.md) · [使用指南](docs/usage.md)
+**[快速开始](#快速开始)** · [高吞吐 HPS](#3-高吞吐部署与测速hps-模式) · [模型下载](docs/download.md) · [效果展示](docs/gallery.md) · [使用指南](docs/usage.md)
 
 ## 🏆 评测亮点
 
@@ -68,7 +68,7 @@ PaddleOCR-VL-1.8 和 DT-OCR-1.0 的成绩由我们实测，其余 16 个模型�
 
 ### 吞吐量与综合精度
 
-DT-OCR-1.0 在 OmniDocBench v1.6 与 Real5-OmniDocBench 上的双基准均分为 **95.95**，160 并发下的推理吞吐量达到 **4.09 pages/s**，在精度与速度两项指标上均居对比模型首位；搭配 **HPS**（PaddleX 的 High Stability Serving 框架）部署时，吞吐量进一步达到 **6.77 pages/s**（双基准均分 **95.94**）。吞吐量在单张 A800 卡上采用同步推理（非异步方式）测试得到。
+DT-OCR-1.0 在 OmniDocBench v1.6 与 Real5-OmniDocBench 上的双基准均分为 **95.95**，160 并发下的推理吞吐量达到 **4.09 pages/s**，在精度与速度两项指标上均居对比模型首位；搭配 **HPS**（PaddleX 的 High Stability Serving 框架）部署时，吞吐量进一步达到 **6.77 pages/s**（双基准均分 **95.94**，复现方式见[高吞吐部署与测速（HPS 模式）](#3-高吞吐部署与测速hps-模式)）。吞吐量在单张 A800 卡上采用同步推理（非异步方式）测试得到。
 
 [![各模型双基准均分与 160 并发吞吐量对比](docs/assets/throughput-comparison.png)](docs/assets/throughput-comparison.png)
 
@@ -107,10 +107,31 @@ dtocr parse document.pdf -o output --visualize --skip-existing
 
 打开 `output/document/document.md` 查看解析结果，逐页标注图保存在 `output/document/visualization/` 中。
 
+### 3. 高吞吐部署与测速（HPS 模式）
+
+如需复现最高吞吐（单卡 A800 可达 **6.77 pages/s**），请使用内置的 **HPS** 模式（需 Linux + Docker + NVIDIA Container Toolkit + 单张 80 GB 级 GPU，默认编排 `vLLM 0.33.0` + 8 实例 Triton + 4 进程网关）：
+
+~~~bash
+# 1. 下载权重（默认拉取 Hugging Face inclusionAI/DT-OCR-1.0 与 PP-DocLayoutV4）
+bash scripts/download_models.sh
+
+# 2. 启动 HPS 服务端（首次需准备独立虚拟环境，详见 hps/README.md）
+GPU=0 bash hps/serve.sh
+
+# 3. 批量高并发解析（客户端无需本地安装 Paddle/vLLM）
+dtocr doctor --backend hps
+dtocr parse /path/to/pdfs_or_images --backend hps --concurrency 160 --documents 8 -o output
+~~~
+
+**复现峰值吞吐要点：**
+- **整批高并发提交**：通过目录/多页 PDF 配合 `--concurrency 160`（或 `HPSClient(concurrency=160).batch(paths)`）批量提交，避免单页串行循环。
+- **先预热再计时**：首次推理会触发引擎与显存预热，正式测速前先跑几十页预热后再统计吞吐。
+
 ## 仓库内容
 
 | 路径 | 内容 |
 |:---|:---|
+| [`hps/`](hps/README.md) | 高吞吐 HPS 部署方案（`vLLM + Triton + 网关`）与配置说明 |
 | [`examples/`](examples/) | 单图、多页 PDF、批量处理和 HTTP 调用示例 |
 | [`docs/`](docs/) | [命令行与 Python SDK](docs/usage.md) · [部署与 Docker](docs/deployment.md) · [HTTP API](docs/api.md) |
 | [`benchmarks/omnidocbench/`](benchmarks/omnidocbench/README_zh-CN.md) | 评测指标、推理脚本与官方评分流程 |
